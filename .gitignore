@@ -1,0 +1,67 @@
+# ============================================
+# .gitignore cho dự án Keil C (uVision / MDK)
+# ============================================
+
+# --- 1. Thư mục build output (do Keil tạo ra) ---
+# Các thư mục này chứa file biên dịch, không cần version control
+Objects/
+Listings/
+Output/
+DebugConfig/
+RTE/
+
+# --- 2. File đối tượng & danh sách (Object & Listing) ---
+*.o
+*.obj
+*.axf
+*.elf
+*.crf
+*.d
+*.dep
+*.lst
+*.map
+*.htm
+*.build_log.htm
+*.lnp
+*.sct
+*.iex
+*.sbr
+*.i
+*.m51
+*.m66
+*.b[0-2][0-9]
+*.b3[0-1]
+
+# --- 3. File cấu hình người dùng (User-specific) ---
+# Không nên commit vì mỗi người có layout/debug config riêng
+*.uvguix.*
+*.uvgui.*
+*.uvoptx
+*.uvopt
+*.bak
+*.orig
+*.tmp
+*.temp
+
+# --- 4. File debug & log ---
+*.log
+JLinkLog.txt
+*.ini
+
+# --- 5. File firmware đầu ra (có thể giữ nếu muốn release) ---
+# Thường không cần commit file .hex/.bin vì có thể build lại từ source
+*.hex
+*.bin
+*.lib
+
+# --- 6. File hệ điều hành & IDE tạm ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# --- 7. File nén (nếu có) ---
+*.zip
+*.rar
+*.7z

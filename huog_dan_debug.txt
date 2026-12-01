@@ -1,0 +1,15 @@
+connect STM32f103c8t6 and PC comunication by ST_link
+
+open keil c software
+write code
+build, flash, debug
+đặt break point vào HAL_Delay() -> F5(run) -> đầu tiên led blink theo chương trình
+-> nhấn nút được cấu hình ngắt là PA0 -> con trỏ sẽ chạy vào Interupt
+-> lặp vô tận trong hàm HAL_Delay()
+
+lý do lỗi: 
+- cả systick và ngắt có priority là bằng nhau nên sẽ ưu tiên cả 2 gây ra lỗi trên
+
+khắc phục:
+-> cho priority của ngắt thấp hơn bằng cấu hình UI trong CUBEMX cho số cao hơn system tick timer để
+giảm độ ưu tiên 
